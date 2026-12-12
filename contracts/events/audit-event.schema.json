@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trustlend/contracts/audit-event.schema.json",
+  "title": "AuditEvent",
+  "type": "object",
+  "required": ["eventId", "service", "action", "correlationId", "occurredAt"],
+  "additionalProperties": false,
+  "properties": {
+    "eventId": { "type": "string", "format": "uuid" },
+    "service": { "type": "string", "enum": ["identity", "kyc", "consent", "scoring", "lending", "review-audit", "sim", "web"] },
+    "action": { "type": "string", "pattern": "^[a-z]+(\\.[a-z_]+)+$", "description": "e.g. user.registered, consent.created" },
+    "actorId": { "type": ["string", "null"], "format": "uuid" },
+    "correlationId": { "type": "string", "maxLength": 100 },
+    "occurredAt": { "type": "string", "format": "date-time" },
+    "payload": { "type": "object", "description": "Ids and statuses only. No personal data." }
+  }
+}

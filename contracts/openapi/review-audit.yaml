@@ -1,0 +1,47 @@
+openapi: 3.0.3
+info: { title: TrustLend review-audit, version: 0.1.0 }
+servers: [{ url: http://localhost:4005 }]
+paths:
+  /health:
+    get: { summary: Health check, responses: { "200": { description: object with events (newest first), limit and offset } } }
+  /audit/events:
+    post:
+      summary: Append an audit event (services only, header X-Service-Key)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "../events/audit-event.schema.json" }
+      responses:
+        "201":
+          description: appended
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  seq: { type: integer }
+                  hash: { type: string }
+        "400": { description: validation error }
+        "401": { description: bad service key }
+    get:
+      summary: List events, newest first (officer or admin JWT)
+      parameters:
+        - { name: limit, in: query, schema: { type: integer, default: 50, maximum: 200 } }
+        - { name: offset, in: query, schema: { type: integer, default: 0 } }
+      responses:
+        "200": { description: list of events with seq, prevHash, hash }
+  /audit/verify:
+    get:
+      summary: Recompute the whole chain
+      responses:
+        "200":
+          description: result
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  valid: { type: boolean }
+                  checked: { type: integer }
+                  brokenAtSeq: { type: integer, nullable: true }
