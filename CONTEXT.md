@@ -64,6 +64,7 @@ code you do not understand: ask it to explain until you can explain it yourself.
 ## Frontend rules (web/)
 - Next.js app router, TypeScript, Tailwind. Pages in `web/src/app/`, components in `web/src/components/<area>/`.
 - Use shared components from `web/src/components/ui` (Button, Card, Input, Badge, Table, PageHeader). Do not invent new colours.
-- Theme colours (defined in Tailwind): `bg` #F6F3EC, `card` #E1F3EC, `brand` #0B5A44, `warn` #B7791F, `warnBg` #FAEBD7, `text` #333333.
+- Theme colours are Tailwind classes: bg-bg, bg-card, text-brand, text-warn, bg-warn-bg, text-text.
+- web/ uses TypeScript 5 and its own tsconfig; it does not extend the base config. Pages import shared parts with import { Button, Card } from "@/components/ui" and useAuth from @/lib/auth.
 - Mock data goes in `web/src/mocks/`. Money is integer paise, shown with `formatRupees()` from `web/src/lib/format.ts`.
 - Do not call the backend directly until Jeet says so.
