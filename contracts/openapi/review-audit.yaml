@@ -3,7 +3,7 @@ info: { title: TrustLend review-audit, version: 0.1.0 }
 servers: [{ url: http://localhost:4005 }]
 paths:
   /health:
-    get: { summary: Health check, responses: { "200": { description: ok } } }
+    get: { summary: Health check, responses: { "200": { description: object with events (newest first), limit and offset } } }
   /audit/events:
     post:
       summary: Append an audit event (services only, header X-Service-Key)
